@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
+  "crons": [{ "path": "/api/cron/keepalive", "schedule": "17 5 * * *" }],
   "git": {
     "deploymentEnabled": {
       "main": true,
