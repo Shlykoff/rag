@@ -35,6 +35,11 @@ export default async function LoginPage() {
         <div className="card">
           <LoginForm />
         </div>
+        <footer style={{ textAlign: "center", marginTop: "1.5rem", fontSize: "0.85rem" }}>
+          <a href="https://shlykoff.com/ru" style={{ color: "var(--foreground-muted)" }}>
+            Сделано в Shlykoff Coding
+          </a>
+        </footer>
       </div>
     </main>
   );
