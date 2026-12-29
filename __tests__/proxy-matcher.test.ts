@@ -5,7 +5,7 @@ const gated = (path: string) => new RegExp(`^${config.matcher[0]}$`).test(path);
 
 describe("proxy matcher", () => {
   it("leaves the files search engines read open to anonymous visitors", () => {
-    for (const path of ["/robots.txt", "/sitemap.xml", "/llms.txt", "/og.jpg", "/yandex_98347338897e5208.html"]) expect(gated(path)).toBe(false);
+    for (const path of ["/robots.txt", "/sitemap.xml", "/llms.txt", "/BingSiteAuth.xml", "/og.jpg", "/yandex_98347338897e5208.html"]) expect(gated(path)).toBe(false);
   });
 
   it("still gates the app's pages", () => {
