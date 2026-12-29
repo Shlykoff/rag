@@ -13,9 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RAG-ассистент",
+  metadataBase: new URL("https://rag.shlykoff.com"),
+  title: "RAG-ассистент — демо: ответы по вашим документам",
   description:
     "AI-ассистент с retrieval-augmented generation поверх ваших документов: загрузка файлов, Notion, публичные страницы, Google Drive.",
+  openGraph: { type: "website", siteName: "RAG-ассистент", locale: "ru_RU", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
 };
 
 export default function RootLayout({

@@ -1,0 +1,14 @@
+# RAG Assistant (demo)
+
+> Demo web app: an AI assistant that answers questions about your own documents and shows the sources under each reply. The interface is in Russian.
+
+- Sources: PDF, Markdown and text uploads, Notion pages, public web pages, a Google Drive folder.
+- You bring your own AI provider key (OpenAI, Anthropic, Gemini or Voyage) and pick the models per project.
+- Each project can answer in a Telegram bot.
+- Stack: Next.js, Supabase Postgres with pgvector.
+
+## Links
+- [Live demo](https://rag.shlykoff.com/login)
+- [Source code](https://github.com/Shlykoff/rag)
+
+Made by Shlykoff Coding: https://shlykoff.com
