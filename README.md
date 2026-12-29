@@ -387,6 +387,10 @@ It must be **sourced**, not run as a script — a subprocess can't change its pa
 
 Never commit this file (already covered by the `.env.*.local` pattern in `.gitignore`), and never paste its values over `.env.local` — that would point local development at the production database.
 
+### Keeping the database awake
+
+A free Supabase project is paused after a week without database requests, so a daily Vercel cron (`vercel.json`) calls `/api/cron/keepalive`, which reads a few tables. It needs `CRON_SECRET` in the Vercel project.
+
 ## Author & License
 
 Built by [Vasili Shlykoff](https://github.com/Shlykoff). Licensed under the [MIT License](LICENSE).
