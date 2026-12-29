@@ -1,8 +1,23 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getAuthenticatedUser, getRouteHandlerSupabaseClient } from "@/lib/supabase/server-client";
 import { LoginForm } from "./LoginForm";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { alternates: { canonical: "/login" } };
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "RAG-ассистент",
+  description: "Демо: AI-ассистент, отвечающий на вопросы по вашим документам, с источниками под ответом.",
+  url: "https://rag.shlykoff.com/login",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  inLanguage: "ru",
+  publisher: { "@type": "Organization", "@id": "https://shlykoff.com/#organization", name: "Shlykoff Coding", url: "https://shlykoff.com" },
+};
 
 export default async function LoginPage() {
   // Defense in depth: proxy.ts already redirects an authenticated
@@ -24,6 +39,7 @@ export default async function LoginPage() {
         padding: "1.5rem",
       }}
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <div style={{ width: "100%", maxWidth: "26rem" }}>
         <div style={{ textAlign: "center", marginBottom: "1.75rem" }}>
           <h1 style={{ fontSize: "1.5rem", fontWeight: 700 }}>RAG-ассистент</h1>

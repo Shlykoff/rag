@@ -101,6 +101,6 @@ export const config = {
     // Everything except: app/api/** and app/auth/** (both handle their own
     // auth -- see the module comment above), Next.js internals, and common
     // static asset extensions.
-    "/((?!api/|auth/|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!api/|auth/|_next/static|_next/image|favicon.ico|(?:robots\\.txt|sitemap\\.xml|llms\\.txt)$|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };
