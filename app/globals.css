@@ -1216,3 +1216,26 @@ select {
   flex-direction: column;
   gap: 1rem;
 }
+
+/* Текстовые страницы: политика приватности. */
+.legal {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  line-height: 1.7;
+}
+
+.legal h1 {
+  margin-top: 2.5rem;
+  font-size: 1.6rem;
+}
+
+.legal h2 {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+}
+
+.legal p,
+.legal ul {
+  margin-top: 0.75rem;
+}
