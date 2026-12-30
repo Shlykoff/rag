@@ -8,6 +8,10 @@ describe("proxy matcher", () => {
     for (const path of ["/robots.txt", "/sitemap.xml", "/llms.txt", "/BingSiteAuth.xml", "/og.jpg", "/yandex_98347338897e5208.html"]) expect(gated(path)).toBe(false);
   });
 
+  it("leaves the privacy policy open", () => {
+    expect(gated("/privacy")).toBe(false);
+  });
+
   it("still gates the app's pages", () => {
     for (const path of ["/", "/projects", "/profile", "/projects/1/documents/robots.txt-notes"]) expect(gated(path)).toBe(true);
   });

@@ -55,6 +55,10 @@ export default async function LoginPage() {
           <a href="https://shlykoff.com/ru" style={{ color: "var(--foreground-muted)" }}>
             Сделано в Shlykoff Coding
           </a>
+          {" · "}
+          <a href="/privacy" style={{ color: "var(--foreground-muted)" }}>
+            Политика конфиденциальности
+          </a>
         </footer>
       </div>
     </main>
