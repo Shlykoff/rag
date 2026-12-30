@@ -321,22 +321,6 @@ select {
 
 /* ---- Login page (app/login/, components/auth/GoogleSignInButton.tsx) ---- */
 
-.login-divider {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--foreground-muted);
-  font-size: 0.78rem;
-}
-
-.login-divider::before,
-.login-divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-
 /* ---- Chat view (components/chat/ChatView.tsx) ---- */
 
 .chat-view {
