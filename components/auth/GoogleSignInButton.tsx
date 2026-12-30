@@ -2,7 +2,7 @@
 
 // components/auth/GoogleSignInButton.tsx
 //
-// Additive alongside the existing demo/manual email+password flow in
+// Additive alongside the email+password form in
 // app/login/LoginForm.tsx. Kicks off Supabase's OAuth redirect flow
 // (`signInWithOAuth`); the actual code exchange happens server-side in
 // app/auth/callback/route.ts once Google redirects back -- this component

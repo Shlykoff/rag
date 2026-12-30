@@ -5,25 +5,23 @@ import { useRouter } from "next/navigation";
 import { getBrowserSupabaseClient } from "@/lib/supabase/browser-client";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 
-const DEMO_EMAIL = "demo@example.com";
-const DEMO_PASSWORD = "demo-password-123";
-
 export function LoginForm() {
   const router = useRouter();
-  const [email, setEmail] = useState(DEMO_EMAIL);
-  const [password, setPassword] = useState(DEMO_PASSWORD);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showManualFields, setShowManualFields] = useState(false);
-  const [pending, setPending] = useState<"demo" | "manual" | null>(null);
+  const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function signIn(loginEmail: string, loginPassword: string, mode: "demo" | "manual") {
+  async function handleManualSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setError(null);
-    setPending(mode);
+    setPending(true);
     try {
       const supabase = getBrowserSupabaseClient();
       const { error: signInError } = await supabase.auth.signInWithPassword({
-        email: loginEmail,
-        password: loginPassword,
+        email,
+        password,
       });
       if (signInError) {
         setError(
@@ -31,7 +29,7 @@ export function LoginForm() {
             ? "Неверный email или пароль."
             : `Не удалось войти: ${signInError.message}`
         );
-        setPending(null);
+        setPending(false);
         return;
       }
       // Full navigation (not just router.refresh()) so every server
@@ -41,46 +39,19 @@ export function LoginForm() {
       router.refresh();
     } catch {
       setError("Не удалось связаться с сервером авторизации. Попробуйте ещё раз.");
-      setPending(null);
+      setPending(false);
     }
-  }
-
-  function handleDemoClick() {
-    void signIn(DEMO_EMAIL, DEMO_PASSWORD, "demo");
-  }
-
-  function handleManualSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    void signIn(email, password, "manual");
   }
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-      <button
-        type="button"
-        className="btn btn-primary"
-        style={{ width: "100%" }}
-        onClick={handleDemoClick}
-        disabled={pending !== null}
-      >
-        {pending === "demo" ? "Входим…" : "Попробовать демо"}
-      </button>
-      <p className="field-hint" style={{ textAlign: "center" }}>
-        Вход под тестовым аккаунтом ({DEMO_EMAIL}) с двумя уже загруженными
-        документами — не нужна регистрация.
-      </p>
+      <GoogleSignInButton />
 
       {error ? (
         <div className="alert alert-danger" role="alert">
           {error}
         </div>
       ) : null}
-
-      <div className="login-divider" role="separator" aria-label="или">
-        <span>или</span>
-      </div>
-
-      <GoogleSignInButton />
 
       <div>
         <button
@@ -89,7 +60,7 @@ export function LoginForm() {
           onClick={() => setShowManualFields((v) => !v)}
           aria-expanded={showManualFields}
         >
-          {showManualFields ? "Скрыть вход по логину и паролю" : "Войти с другими данными"}
+          {showManualFields ? "Скрыть вход по email и паролю" : "Войти по email и паролю"}
         </button>
       </div>
 
@@ -121,8 +92,8 @@ export function LoginForm() {
               required
             />
           </div>
-          <button type="submit" className="btn btn-secondary" disabled={pending !== null}>
-            {pending === "manual" ? "Входим…" : "Войти"}
+          <button type="submit" className="btn btn-secondary" disabled={pending}>
+            {pending ? "Входим…" : "Войти"}
           </button>
         </form>
       ) : null}

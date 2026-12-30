@@ -48,7 +48,7 @@ npm run dev               # http://localhost:3000
 
 Skipping `npm run seed:ai-keys` leaves the seeded demo account with zero configured providers, so its first chat message gets the same `422 { error: "no_credentials" }` (and "add a key" modal) as any brand-new user.
 
-Open `http://localhost:3000/login` and click **"Попробовать демо"** to sign in as the seeded demo account (`demo@example.com` / `demo-password-123`, created by `supabase/seed.sql` — hardcoded for local dev only, skipped when pushing to a hosted project) with two pre-ingested documents already `ready`.
+Open `http://localhost:3000/login` and choose **"Войти по email и паролю"** to sign in as the seeded demo account (`demo@example.com` / `demo-password-123`, created by `supabase/seed.sql` — hardcoded for local dev only, skipped when pushing to a hosted project) with two pre-ingested documents already `ready`.
 
 ### Tests
 
@@ -321,7 +321,7 @@ Every protected page lives under `app/(app)/projects/[projectId]/**` except `/pr
 - **`/profile`** — one key card per provider (OpenAI and Gemini: chat + embeddings; Anthropic: chat only; Voyage: embeddings only) plus a summary of whether the saved keys cover both model kinds. No model names here — models are picked per project. Never pre-fills a previously-saved key.
 - **Citations** render each source under an answer phrased by type ("на основе документа «X»" / "из Notion-страницы «X»" / "со страницы по ссылке X" / "из файла Google Drive «X»"), with a real deep link for `url`/`notion`/`google_drive` sources.
 - **`NoProviderModal`** (chat) and **`NoProviderNotice`** (documents page) both react to the same `422 { error: "no_credentials" }` contract and link to this project's `/model` page — a modal in chat (interrupts an in-progress conversation), an inline banner on the documents page (already a dedicated settings screen).
-- **Google OAuth sign-in** (`components/auth/GoogleSignInButton.tsx` + `app/auth/callback/route.ts`) is additive alongside the existing demo/email+password flow. The callback exchanges the OAuth code via `@supabase/ssr`'s `exchangeCodeForSession()` and only ever redirects to a fixed allow-list (`/`, `/projects`, `/profile`) — a crafted `?next=` value is never reflected into the `Location` header.
+- **Google OAuth sign-in** (`components/auth/GoogleSignInButton.tsx` + `app/auth/callback/route.ts`) is additive alongside the email+password form. The callback exchanges the OAuth code via `@supabase/ssr`'s `exchangeCodeForSession()` and only ever redirects to a fixed allow-list (`/`, `/projects`, `/profile`) — a crafted `?next=` value is never reflected into the `Location` header.
 - Every data-loading page ships loading/empty/error states (a `429` renders as "попробуйте через N сек.", not a stack trace; retryable errors get a **Повторить** button).
 
 ## Rate limiting & cost control

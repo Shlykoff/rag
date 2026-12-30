@@ -8,7 +8,7 @@
 - Stack: Next.js, Supabase Postgres with pgvector.
 
 ## Links
-- [Live demo](https://rag.shlykoff.com/login)
+- [Web app](https://rag.shlykoff.com/login) (sign in with Google)
 - [Source code](https://github.com/Shlykoff/rag)
 
 Made by Shlykoff Coding: https://shlykoff.com
